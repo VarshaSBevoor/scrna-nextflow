@@ -1,0 +1,43 @@
+# Nextflow
+.nextflow/
+.nextflow.log*
+work/
+results/
+test_results/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+*.egg
+
+# Docker
+.dockerignore
+
+# Data files (never commit raw data)
+*.fastq
+*.fastq.gz
+*.bam
+*.bai
+*.h5
+*.h5ad
+
+# Scanpy dataset cache
+examples/**/data/
+
+# Un-ignore example outputs (PDF/PNG) for portfolio display
+!examples/**/*.pdf
+!examples/**/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

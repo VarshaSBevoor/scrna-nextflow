@@ -1,0 +1,3 @@
+sample,fastq_dir,library_type,expected_cells
+PBMC_3k,test/data/pbmc_3k_fastqs,Gene Expression,3000
+PBMC_1k_v3,test/data/pbmc_1k_fastqs,10x_v3,1000

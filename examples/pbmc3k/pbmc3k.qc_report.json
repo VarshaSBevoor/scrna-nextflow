@@ -1,0 +1,18 @@
+{
+  "sample_id": "pbmc3k",
+  "dataset": "10X Genomics PBMC 3k (public)",
+  "n_cells_raw": 2700,
+  "n_genes_raw": 32738,
+  "n_cells_filtered": 2698,
+  "n_genes_filtered": 13714,
+  "pct_cells_retained": 99.9,
+  "median_genes": 817.0,
+  "median_umis": 2198.0,
+  "median_pct_mt": 2.0287814140319824,
+  "qc_params": {
+    "min_genes": 200,
+    "max_genes": 6000,
+    "max_pct_mt": 20,
+    "min_cells": 3
+  }
+}

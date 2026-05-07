@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Nextflow lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Nextflow
+        uses: nf-core/setup-nextflow@v2
+        with:
+          version: '24.04.0'
+
+      - name: Lint pipeline
+        run: nextflow run . --help
+
+  test:
+    name: Stub run test
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Nextflow
+        uses: nf-core/setup-nextflow@v2
+        with:
+          version: '24.04.0'
+
+      - name: Run stub test
+        run: |
+          nextflow run . \
+            -profile test,local \
+            -stub-run \
+            --outdir test_results
+
+  docker:
+    name: Build Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t scrna-nextflow:test .
+
+      - name: Check image
+        run: docker run scrna-nextflow:test python -c "import scanpy; print(f'scanpy {scanpy.__version__} OK')"
